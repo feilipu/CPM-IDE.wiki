@@ -7,7 +7,7 @@
 | [Hardware](Hardware) | Modules, jumpers, serial, and the disk interface. |
 | [How CP/M-IDE fits](How-CPM-IDE-fits) | The memory map, paging, and the TPA. |
 | [Building](Building) | The seven ROM command lines, a `.COM`, and CF versus PATA. |
-| [CP/M-IDE v2.6](CPM-IDE-v2.6) | Container files, `frag`, and `mkdrv`. |
+| [CP/M-IDE v2.6](CPM-IDE-v2.6) | Containers, `frag`, and `mkdrv`. |
 | [The CP/M 2.2 BDOS](The-CPM-2.2-BDOS) | What each call returns. |
 | [Mini-FAT](Mini-FAT) | The sector and directory layer. |
 | [Modifications to the CCP and BDOS](Modifications-to-the-CCP-and-BDOS) | `EXIT`, the A: fallback, and the origins. |
