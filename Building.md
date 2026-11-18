@@ -19,7 +19,7 @@ The ROM images and a CP/M `.COM` are different builds. A ROM uses a bare RC2014 
 
 `main.c` is first for a reason. The phased CCP, stub, and BIOS take their run addresses from the pragmas in that file. Build each product in its own directory. A shared `zcc_opt.def` in one directory will mix those origins if two builds run together.
 
-The assembly is written for the two CPUs on purpose. The labels and the branches match. The Z80 files use `ldir` and the Z80 shifts. The 8085 files use `copy_mem`, `rra`, and `rl de`. A dword cluster or LBA is BCDE, with E the low byte.
+The assembly is written for the two CPUs on purpose. The labels and the branches match. The Z80 files use `ldir` and the Z80 shifts. The 8085 files use `copy_mem` for a counted copy, fixed-length copies in the disk BDOS, `rra`, and `rl de`. A dword cluster or LBA is BCDE, with E the low byte.
 
 Mini-FAT is the layer under ChaN's `f_open` and `f_read`. It is not that API. The calls, and what it refuses, are in [Mini-FAT](Mini-FAT). There is no separate mini-FAT archive to install. Older notes that say the shell links `ff_ro` or `ff_85_ro` describe an earlier shell. This one links mini-FAT directly. The published v2.6 shell did too. A `.COM` on v2.6 that had to create a file on the FAT volume still linked the full ChaN library, because the v2.6 BDOS only wrote inside the container file.
 
@@ -61,7 +61,7 @@ The z88dk command lines to build the CP/M-IDE for the 8085 CPU Module are below.
 
 `zcc +rc2014 -subtype=acia85 -compiler=80cc -O2 -m -D__CLASSIC -DAMALLOC -I${Z88DK}/include -I${Z88DK}/include/_DEVELOPMENT/common -I${Z88DK}/libsrc/target/rc2014 -L${Z88DK}/lib/clibs/sccz80 @cpm22.lst -o ../rc2014-cpm22-8085-cf-acia -create-app`
 
-A binary over 32768 bytes is rejected. On the 8085 the code also has to finish by `$7F81`. The tightest image is Z80 PATA SIO. That rebuild left 91 bytes under 32768, the smallest slack of the seven. The seven sizes are in [How CP/M-IDE fits](How-CPM-IDE-fits#the-32-kib-budget). The length of the Intel HEX text is not that size. Two text characters encode one byte, and each record adds an address and a checksum. The script that builds all seven, and checks the size, the gate, and the IDE port bytes, is [`.agents/scripts/rebuild-hex.sh`](https://github.com/feilipu/CPM-IDE/blob/master/.agents/scripts/rebuild-hex.sh).
+A binary over 32768 bytes is rejected. On the 8085 the code also has to finish by `$7F81`. The tightest image is Z80 PATA SIO. That rebuild fills all 32768 bytes, the smallest slack of the seven. The seven sizes are in [How CP/M-IDE fits](How-CPM-IDE-fits#the-32-kib-budget). The length of the Intel HEX text is not that size. Two text characters encode one byte, and each record adds an address and a checksum. The script that builds all seven, and checks the size, the gate, and the IDE port bytes, is [`.agents/scripts/rebuild-hex.sh`](https://github.com/feilipu/CPM-IDE/blob/master/.agents/scripts/rebuild-hex.sh).
 
 The sizes of the serial transmit and receive buffers are set within the z88dk RC2014 target configuration files for the [ACIA](https://github.com/z88dk/z88dk/blob/master/libsrc/target/rc2014/config/config_acia.m4), [SIO/2](https://github.com/z88dk/z88dk/blob/master/libsrc/target/rc2014/config/config_sio.m4), and [UART](https://github.com/z88dk/z88dk/blob/master/libsrc/target/rc2014/config/config_uart.m4) respectively. What those buffers do on the board is in [Hardware](Hardware).
 
