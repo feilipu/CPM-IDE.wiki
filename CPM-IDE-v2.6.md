@@ -95,7 +95,11 @@ Stop when `frag` reports one run. Mount that file. The other names can be remove
 
 A received file has to be 16 MB or less. The name stored on the card is the `xget` argument, in 8.3 form.
 
-FAT32 can hold more than 65,000 files in one directory. A 128 GiB card holds about 16,000 of these 8 MB drives. A larger disk can hold more. That upper limit has not been tested.
+FAT32 can hold more than 65,000 files in one directory. 128 GiB, sector `$10000000`, is the limit of the 28-bit address. The shell does not measure the volume and does not refuse it. A later access will fail with disk corruption potential. A 128 GB drive holds about 16,000 of these 8 MB drives. A drive sold as 128 GB is about 119 GiB and is inside the limit.
+
+This ROM takes four fixes from the later mini-FAT. The FSInfo lead signature is `52 52 61 41`, and a sync writes the free-cluster count and the next-free hint back. A failed mount leaves the volume type clear. A FAT32-shaped boot sector whose cluster count is in the FAT16 band does not mount. A bad cluster is not a link: `ls` stops, and allocating a file skips the mark.
+
+Mirroring stays on. The cluster count is not capped at `$0FFFFFF5`, and the FAT is not capped at `$200000` sectors. A root cluster past the FAT is not tested. A full FAT32 directory does not grow. A new cluster is not wiped. A lower-case short name does not match an upper-case search.
 
 ## Building a container file on the host
 

@@ -35,7 +35,7 @@ Each HEX file in this directory is one complete ROM for one combination of CPU, 
 
 A program sees an ordinary CP/M 2.2 machine. The transient program area runs from `$0100` up to the word at `0006h`, which is `$F206`. How the ROM and the RAM fit together is in [How CP/M-IDE fits](How-CPM-IDE-fits).
 
-v2.6, still published, mounts up to four 8 MB container files. The `cpm` command names those files. The first file named is drive A:, and each further file is the next drive, through D:. Each file has to be one contiguous run of clusters. The four files do not have to form one contiguous unit. That procedure is in [CP/M-IDE v2.6](CPM-IDE-v2.6).
+v2.6, still published, mounts up to four 8 MB container files. The `cpm` command names those files. The first file named is drive A:, and each further file is the next drive, through D:. Each file has to be one contiguous run of clusters. The four files do not have to form one contiguous unit. That procedure is in [CP/M-IDE v2.6](CPM-IDE-v2.6). That ROM does not refuse a volume past 128 GiB. A later access will fail with disk corruption potential.
 
 ## Hardware
 
